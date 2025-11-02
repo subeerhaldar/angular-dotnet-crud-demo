@@ -1,0 +1,74 @@
+<!-- Product List Component Template -->
+<!-- Demonstrates Angular template syntax, directives, and data binding -->
+
+<div class="container">
+  <h2>Product Catalog</h2>
+
+  <!-- Navigation buttons using Angular RouterLink directive -->
+  <!-- routerLink creates navigation links without full page reloads -->
+  <div class="actions">
+    <button routerLink="/products/new" class="btn btn-primary">
+      Add New Product
+    </button>
+    <button (click)="loadProducts()" class="btn btn-secondary" [disabled]="loading">
+      Refresh
+    </button>
+  </div>
+
+  <!-- Error message display using conditional rendering -->
+  <!-- *ngIf directive shows/hides elements based on boolean expression -->
+  <div *ngIf="error" class="alert alert-error">
+    {{ error }}
+  </div>
+
+  <!-- Loading indicator -->
+  <!-- Shows spinner while data is being fetched -->
+  <div *ngIf="loading" class="loading">
+    Loading products...
+  </div>
+
+  <!-- Products table using *ngFor directive -->
+  <!-- *ngFor iterates over arrays and creates DOM elements for each item -->
+  <div *ngIf="!loading && !error" class="products-table">
+    <table *ngIf="products.length > 0; else noProducts">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Price</th>
+          <th>Description</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Iterate over products array -->
+        <!-- let keyword declares local template variables -->
+        <!-- index provides the current iteration index -->
+        <tr *ngFor="let product of products; let i = index" [class.even]="i % 2 === 0">
+          <td>{{ product.id }}</td>
+          <td>{{ product.name }}</td>
+          <td>${{ product.price | number:'1.2-2' }}</td>
+          <td>{{ product.description || 'No description' }}</td>
+          <td class="actions">
+            <!-- Event binding with (click) syntax -->
+            <!-- Passes product.id as parameter to the method -->
+            <button routerLink="/products/{{ product.id }}" class="btn btn-edit">
+              Edit
+            </button>
+            <button (click)="deleteProduct(product.id!)" class="btn btn-delete">
+              Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Template reference with #noProducts -->
+    <!-- Used with *ngIf else syntax for conditional rendering -->
+    <ng-template #noProducts>
+      <div class="no-products">
+        <p>No products found. <a routerLink="/products/new">Add the first product</a></p>
+      </div>
+    </ng-template>
+  </div>
+</div>

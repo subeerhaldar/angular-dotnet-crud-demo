@@ -1,0 +1,28 @@
+# .NET Core
+ProductCatalogApi/bin/
+ProductCatalogApi/obj/
+ProductCatalogApi/*.db
+ProductCatalogApi/*.db-shm
+ProductCatalogApi/*.db-wal
+
+# Angular
+product-catalog-app/node_modules/
+product-catalog-app/dist/
+product-catalog-app/.angular/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Environment files
+product-catalog-app/src/environments/environment.local.ts
